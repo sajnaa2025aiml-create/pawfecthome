@@ -1,0 +1,1225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawfect Home | Pet Adoption</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --cream: #fffaf2;
+    --coral: #f07865;
+    --purple: #51416f;
+    --yellow: #f6ce72;
+    --green: #668b70;
+    --dark: #292536;
+    --muted: #817c86;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #2925360b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--purple);
+}
+
+.logo span {
+    color: var(--coral);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--coral);
+}
+
+.nav-btn, .primary-btn {
+    background: var(--coral);
+    color: white;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nav-btn:hover, .primary-btn:hover {
+    background: #db6553;
+    transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 560px;
+    padding: 75px 9%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    background:
+        radial-gradient(circle at 90% 10%, #f8dfaa 0, transparent 25%),
+        var(--cream);
+}
+
+.hero-tag {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 1.12;
+    margin: 22px 0;
+    color: var(--purple);
+}
+
+.hero h1 span {
+    color: var(--coral);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 490px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    padding: 13px 23px;
+    border: 1.5px solid var(--purple);
+    color: var(--purple);
+    border-radius: 30px;
+    font-weight: 700;
+    background: transparent;
+}
+
+.secondary-btn:hover {
+    background: var(--purple);
+    color: white;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 180px 180px 25px 25px;
+    box-shadow: 15px 20px 0 #f3d79d;
+}
+
+.floating-note {
+    position: absolute;
+    bottom: 25px;
+    left: -35px;
+    background: white;
+    padding: 17px 22px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px #00000015;
+    font-weight: 700;
+    color: var(--purple);
+}
+
+/* SECTION COMMON */
+
+section {
+    padding: 80px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading small {
+    color: var(--coral);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--purple);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* PET FILTER */
+
+.pets-section {
+    background: #fff4e9;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 11px 22px;
+    border: 1px solid #e8dcd1;
+    border-radius: 30px;
+    background: white;
+    color: var(--purple);
+    font-weight: 700;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+.search-box {
+    display: block;
+    width: min(400px, 100%);
+    padding: 14px 20px;
+    border: 1px solid #e8dcd1;
+    border-radius: 30px;
+    margin: 0 auto 35px;
+    outline: none;
+}
+
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.pet-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000008;
+    transition: .3s;
+}
+
+.pet-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px #00000012;
+}
+
+.pet-photo {
+    position: relative;
+}
+
+.pet-photo img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    display: block;
+}
+
+.favorite {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    height: 38px;
+    width: 38px;
+    border-radius: 50%;
+    background: white;
+    color: var(--coral);
+    font-size: 20px;
+}
+
+.favorite.selected {
+    background: var(--coral);
+    color: white;
+}
+
+.pet-info {
+    padding: 20px;
+}
+
+.pet-info h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--purple);
+    font-size: 23px;
+}
+
+.pet-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 9px 0 15px;
+}
+
+.pet-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.card-actions button {
+    flex: 1;
+    padding: 11px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.details-btn {
+    background: #f3effa;
+    color: var(--purple);
+}
+
+.adopt-btn {
+    background: var(--coral);
+    color: white;
+}
+
+.no-results {
+    text-align: center;
+    grid-column: 1 / -1;
+    color: var(--muted);
+    padding: 30px;
+}
+
+/* WHY US */
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 18px;
+    background: white;
+    border: 1px solid #eee8dd;
+}
+
+.why-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.why-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.why-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ADOPTION BANNER */
+
+.banner {
+    background: var(--purple);
+    margin: 0 9% 80px;
+    border-radius: 25px;
+    padding: 55px 30px;
+    text-align: center;
+    color: white;
+}
+
+.banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    color: #ded9e8;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    background: #252033;
+    color: white;
+    padding: 35px 9%;
+    text-align: center;
+}
+
+footer p {
+    color: #c3bdcf;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #171324b9;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: min(480px, 100%);
+    padding: 30px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 27px;
+    background: none;
+    color: var(--purple);
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin: 15px 0;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--coral);
+    color: white;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .hero {
+        padding: 55px 6%;
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image img {
+        height: 340px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .pet-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        height: auto;
+        padding: 17px 5%;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        font-size: 12px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-image img {
+        height: 270px;
+    }
+
+    .floating-note {
+        left: 5px;
+    }
+
+    .pet-grid, .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2, .banner h2 {
+        font-size: 30px;
+    }
+
+    .banner {
+        margin: 0 5% 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+
+    <a href="#" class="logo">🐾 Pawfect<span>Home</span></a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#pets">Find a Pet</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <a href="#pets" class="nav-btn">Adopt Now ♡</a>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<header class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">♡ Find your forever friend</div>
+
+        <h1>
+            Love has four
+            <span>paws.</span>
+            Find yours.
+        </h1>
+
+        <p>
+            Every pet deserves a loving home.
+            Meet your new best friend and give
+            them the happy life they deserve.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#pets" class="primary-btn">
+                Explore Pets →
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                Learn More
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1000"
+        alt="Happy dogs">
+
+        <div class="floating-note">
+            🐶 Your new best friend awaits!
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- PETS SECTION -->
+<section class="pets-section" id="pets">
+
+    <div class="section-heading">
+
+        <small>Meet your new family member</small>
+
+        <h2>Pets Looking for Love ♡</h2>
+
+        <p>
+            They have so much love to give.
+            All they need is a home.
+        </p>
+
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+
+        <button class="filter-btn active"
+        onclick="filterPets('All', this)">All Pets</button>
+
+        <button class="filter-btn"
+        onclick="filterPets('Dog', this)">🐶 Dogs</button>
+
+        <button class="filter-btn"
+        onclick="filterPets('Cat', this)">🐱 Cats</button>
+
+        <button class="filter-btn"
+        onclick="filterPets('Other', this)">🐾 Others</button>
+
+        <button class="filter-btn"
+        onclick="showFavorites(this)">♡ Favorites</button>
+
+    </div>
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="🔍 Search pets by name..."
+        oninput="renderPets()"
+    >
+
+    <div class="pet-grid" id="petGrid"></div>
+
+</section>
+
+
+<!-- WHY ADOPT -->
+<section id="about">
+
+    <div class="section-heading">
+
+        <small>Why choose adoption?</small>
+
+        <h2>A Little Love Changes Everything</h2>
+
+        <p>Give a rescue pet a second chance at happiness.</p>
+
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="why-icon">❤️</div>
+            <h3>Save a Life</h3>
+            <p>
+                Adoption gives homeless pets a second chance
+                at a beautiful life.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🏡</div>
+            <h3>Find Your Family</h3>
+            <p>
+                Discover a loyal companion who will make
+                your house feel like home.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🐾</div>
+            <h3>Spread Happiness</h3>
+            <p>
+                Every adoption creates space and hope
+                for another animal in need.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<div class="banner">
+
+    <h2>Ready to Change a Life?</h2>
+
+    <p>
+        Your perfect companion might be waiting
+        for you right now.
+        Open your heart and adopt!
+    </p>
+
+    <a href="#pets" class="primary-btn"
+    style="background:var(--yellow);color:var(--purple);">
+        Find Your Pet ♡
+    </a>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <a href="#" class="logo" style="color:white;">
+        🐾 Pawfect<span>Home</span>
+    </a>
+
+    <p>Making tails wag and hearts happy. ♡</p>
+
+    <p>© 2026 Pawfect Home. Made with love for every paw.</p>
+
+</footer>
+
+
+<!-- PET DETAILS / ADOPTION MODAL -->
+<div class="modal" id="petModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// PET DATABASE
+
+const pets = [
+
+    {
+        id: 1,
+        name: "Buddy",
+        type: "Dog",
+        breed: "Golden Retriever",
+        age: "2 Years",
+        gender: "Male",
+        location: "Coimbatore",
+        description: "A friendly and playful boy who loves walks, cuddles and making new friends.",
+        image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=700"
+    },
+
+    {
+        id: 2,
+        name: "Luna",
+        type: "Cat",
+        breed: "Persian Cat",
+        age: "1 Year",
+        gender: "Female",
+        location: "Pollachi",
+        description: "A sweet and gentle cat who loves peaceful afternoons and soft blankets.",
+        image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=700"
+    },
+
+    {
+        id: 3,
+        name: "Charlie",
+        type: "Dog",
+        breed: "Beagle",
+        age: "3 Years",
+        gender: "Male",
+        location: "Coimbatore",
+        description: "An energetic little explorer who loves playing and meeting people.",
+        image: "https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=700"
+    },
+
+    {
+        id: 4,
+        name: "Milo",
+        type: "Cat",
+        breed: "Orange Tabby",
+        age: "8 Months",
+        gender: "Male",
+        location: "Tiruppur",
+        description: "A curious and adorable kitten looking for a warm and loving home.",
+        image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=700"
+    },
+
+    {
+        id: 5,
+        name: "Daisy",
+        type: "Dog",
+        breed: "Cocker Spaniel",
+        age: "2 Years",
+        gender: "Female",
+        location: "Coimbatore",
+        description: "A loving and cheerful companion who enjoys attention and cuddles.",
+        image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=700"
+    },
+
+    {
+        id: 6,
+        name: "Coco",
+        type: "Other",
+        breed: "Rabbit",
+        age: "1 Year",
+        gender: "Female",
+        location: "Pollachi",
+        description: "A gentle little rabbit who loves fresh vegetables and a safe environment.",
+        image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=700"
+    }
+
+];
+
+let currentFilter = "All";
+let favorites = [];
+let favoritesOnly = false;
+
+
+// DISPLAY PETS
+
+function renderPets() {
+
+    const grid = document.getElementById("petGrid");
+
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    let filtered = pets.filter(pet => {
+
+        const matchesType =
+            currentFilter === "All" ||
+            pet.type === currentFilter;
+
+        const matchesSearch =
+            pet.name.toLowerCase().includes(search) ||
+            pet.breed.toLowerCase().includes(search) ||
+            pet.location.toLowerCase().includes(search);
+
+        const matchesFavorite =
+            !favoritesOnly || favorites.includes(pet.id);
+
+        return matchesType &&
+               matchesSearch &&
+               matchesFavorite;
+
+    });
+
+    grid.innerHTML = "";
+
+    if(filtered.length === 0) {
+
+        grid.innerHTML =
+            `<div class="no-results">
+                🐾 No pets found. Try another search!
+            </div>`;
+
+        return;
+
+    }
+
+    filtered.forEach(pet => {
+
+        const isFavorite = favorites.includes(pet.id);
+
+        const card = document.createElement("article");
+
+        card.className = "pet-card";
+
+        card.innerHTML = `
+
+            <div class="pet-photo">
+
+                <img
+                    src="${pet.image}"
+                    alt="${pet.name}"
+                    loading="lazy"
+                >
+
+                <button
+                    class="favorite ${isFavorite ? 'selected' : ''}"
+                    onclick="toggleFavorite(${pet.id})"
+                    aria-label="Toggle favorite"
+                >
+                    ${isFavorite ? '♥' : '♡'}
+                </button>
+
+            </div>
+
+            <div class="pet-info">
+
+                <h3>${pet.name}</h3>
+
+                <p>${pet.breed} · ${pet.location}</p>
+
+                <div class="pet-meta">
+                    <span>🎂 ${pet.age}</span>
+                    <span>🐾 ${pet.gender}</span>
+                </div>
+
+                <div class="card-actions">
+
+                    <button
+                        class="details-btn"
+                        onclick="showDetails(${pet.id})"
+                    >
+                        View Details
+                    </button>
+
+                    <button
+                        class="adopt-btn"
+                        onclick="openAdoption(${pet.id})"
+                    >
+                        Adopt Me
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+// FILTER PETS
+
+function filterPets(type, button) {
+
+    currentFilter = type;
+    favoritesOnly = false;
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderPets();
+
+}
+
+
+// FAVORITES
+
+function toggleFavorite(id) {
+
+    if(favorites.includes(id)) {
+
+        favorites = favorites.filter(item => item !== id);
+
+    } else {
+
+        favorites.push(id);
+
+    }
+
+    renderPets();
+
+}
+
+
+function showFavorites(button) {
+
+    favoritesOnly = true;
+    currentFilter = "All";
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderPets();
+
+}
+
+
+// PET DETAILS
+
+function showDetails(id) {
+
+    const pet = pets.find(item => item.id === id);
+
+    document.getElementById("modalContent").innerHTML = `
+
+        <img
+            src="${pet.image}"
+            style="width:100%;height:220px;object-fit:cover;border-radius:14px;margin-bottom:18px;"
+        >
+
+        <h2>${pet.name} 🐾</h2>
+
+        <p><b>Breed:</b> ${pet.breed}</p>
+        <p><b>Age:</b> ${pet.age}</p>
+        <p><b>Gender:</b> ${pet.gender}</p>
+        <p><b>Location:</b> ${pet.location}</p>
+        <p>${pet.description}</p>
+
+        <button
+            class="submit-btn"
+            onclick="openAdoption(${pet.id})"
+        >
+            Apply to Adopt ${pet.name}
+        </button>
+
+    `;
+
+    document.getElementById("petModal").classList.add("show");
+
+}
+
+
+// ADOPTION FORM
+
+function openAdoption(id) {
+
+    const pet = pets.find(item => item.id === id);
+
+    document.getElementById("modalContent").innerHTML = `
+
+        <h2>Adopt ${pet.name} ♡</h2>
+
+        <p>
+            Tell us a little about yourself.
+            We would love to help you meet ${pet.name}!
+        </p>
+
+        <form id="adoptionForm">
+
+            <div class="form-group">
+                <label>Your Full Name</label>
+                <input type="text" name="name" required
+                placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required
+                placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" required
+                placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+                <label>Why do you want to adopt?</label>
+                <textarea name="reason" required
+                placeholder="Tell us why..."></textarea>
+            </div>
+
+            <button class="submit-btn" type="submit">
+                Submit Adoption Application ♡
+            </button>
+
+        </form>
+
+    `;
+
+    document.getElementById("petModal").classList.add("show");
+
+    document.getElementById("adoptionForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const formData = new FormData(this);
+
+            const name = formData.get("name");
+
+            document.getElementById("modalContent").innerHTML = `
+
+                <div style="text-align:center;padding:20px 0;">
+
+                    <div style="font-size:55px;">🐾❤️</div>
+
+                    <h2>Thank You, ${escapeHTML(name)}!</h2>
+
+                    <p>
+                        Your adoption application for
+                        ${pet.name} has been recorded in this demo.
+                    </p>
+
+                    <p>
+                        This is a frontend demonstration.
+                        No application has been sent to a shelter.
+                    </p>
+
+                    <button
+                        class="submit-btn"
+                        onclick="closeModal()"
+                    >
+                        Back to Home
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+}
+
+
+// ESCAPE USER INPUT IN HTML
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+
+}
+
+
+// CLOSE MODAL
+
+function closeModal() {
+
+    document.getElementById("petModal")
+        .classList.remove("show");
+
+}
+
+
+document.getElementById("petModal")
+    .addEventListener("click", function(event) {
+
+        if(event.target === this) {
+            closeModal();
+        }
+
+    });
+
+
+// INITIALIZE WEBSITE
+
+renderPets();
+
+</script>
+
+</body>
+</html>
